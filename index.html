@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StayUp — 闔上 Mac，AI 繼續跑</title>
+<meta name="description" content="讓你的 Mac 保持清醒，即便闔上螢幕。使用 StayUp 讓 Agent 繼續處理任務。">
+<link rel="canonical" href="https://stayup.dada878.com/">
+<meta property="og:url" content="https://stayup.dada878.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StayUp">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="StayUp — 闔上 Mac，AI 繼續跑">
+<meta property="og:description" content="讓你的 Mac 保持清醒，即便闔上螢幕。使用 StayUp 讓 Agent 繼續處理任務。">
+<meta property="og:image" content="https://stayup.dada878.com/preview.png">
+<meta property="og:image:alt" content="StayUp 防休眠開關與時長選項">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/DockIconOn.png">
+<script>
+try {document.documentElement.dataset.mode=localStorage.mode || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')} catch {}
+</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demos.css">
+<script defer src="site.js"></script>
+<script defer src="demos.js"></script>
+</head>
+<body>
+<main>
+<div class="journey" id="top">
+<section class="hero">
+<div class="world" aria-hidden="true"><div class="orb"><i></i></div></div>
+<div class="elapsed" aria-hidden="true"><span data-en="Time remaining">剩餘時間</span><div class="digits"></div></div>
+<header>
+<a class="brand" href="#top"><span class="brand-eye"><img src="assets/DockIconOff.png" width="46" height="46" alt=""><img src="assets/DockIconOn.png" width="46" height="46" alt=""></span>StayUp</a>
+<nav><a href="#features" data-en="Features">功能特色</a><a href="#lid" data-en="Use cases">使用情境</a><a href="#faq" data-en="FAQ">常見問題</a></nav>
+<div class="tools">
+<button id="lang" lang="en"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>EN</span></button>
+<button id="mode" aria-label="切換深淺色"><svg class="moon" viewBox="0 0 24 24"><path d="M20.6 14.1A9 9 0 0 1 9.9 3.4a9 9 0 1 0 10.7 10.7Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+</div>
+</header>
+<div class="intro">
+<h1><span data-en="Lid closed, ">闔上 Mac，</span><em data-en="AI still running">AI 繼續跑</em></h1>
+<p><span data-en="Keep your Mac awake, even with the lid closed">讓你的 Mac 保持清醒，即便闔上螢幕</span><span data-en="Stop interrupting your agents mid-task!">別再打斷 Agent 跑任務了！</span></p>
+<a class="cta" href="StayUp.zip" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3q0 3 3 3h10q3 0 3-3v-3"/></svg><span data-en="Download for Mac">下載 Mac 版</span></a>
+<div class="meta">Apple silicon · macOS 14+ · <a href="#install" data-en="Local build ↗">本機測試版 ↗</a></div>
+</div>
+<div class="stage">
+<div class="window"><img width="760" height="532" alt="" fetchpriority="high">
+<button id="preview" aria-pressed="true">
+<span class="switch" aria-hidden="true">
+  <span class="time digits"></span>
+  <span class="rest" data-en="Tap to stay awake">點一下保持清醒</span>
+  <span class="knob"><span class="dial">
+    <svg class="coffee" viewBox="0 0 52 52"><path d="M8 39Q25 47 44 39M12 22H36V27Q36 38 24 38T12 27ZM36 24C48 21 46 33 35 32"/><g><path d="M19 17C22 13 16 12 19 8"/><path d="M25 16C28 12 22 10 25 5"/><path d="M31 17C34 13 28 12 31 8"/></g></svg>
+    <svg class="sleep" viewBox="0 0 48 48"><path fill="currentColor" d="M20 12A16 16 0 1 0 36 33Q15 35 20 12Z"/><path d="M26 10h7l-7 8h7m1 2h5l-5 6h5"/></svg>
+  </span></span>
+</span></button>
+<div class="durations" role="group" aria-label="選擇防休眠時長">
+<button data-min="0" data-en="∞">無限期</button>
+<button data-min="15" data-en="15m">15分</button>
+<button data-min="30" data-en="30m">30分</button>
+<button data-min="60" data-en="1h">1小時</button>
+<button data-min="120" data-en="2h">2小時</button>
+<button data-min="240" data-en="4h">4小時</button>
+</div></div>
+<div class="hint"><svg viewBox="0 0 24 24"><path d="m5 3 15 9-7 1 4 6-3 2-4-7-4 5Z"/></svg><span data-en="Try the switch or pick a duration">試試開關，或選一個時長</span></div>
+</div>
+</section>
+</div>
+<section id="lid">
+<div class="studio">
+  <div class="wash cool" aria-hidden="true"></div>
+  <div class="wash evening" aria-hidden="true"></div>
+  <div class="description">
+    <h2 data-en="At the café, ask your agent to sort the invoices">在咖啡廳，把發票交給 Agent</h2>
+  </div>
+  <div class="rigs" aria-hidden="true">
+    <div class="rig">
+      <div class="floating"><div class="job"></div></div>
+      <div class="machine">
+        <div class="base"><div class="keys"></div><div class="trackpad"></div></div>
+        <div class="seam"></div>
+        <div class="hinge"><div class="lcd"><div class="job"></div></div><div class="shell"></div></div>
+      </div>
+    </div>
+  </div>
+  <a class="conditions" href="#requirements" data-en="Battery mode depends on macOS. Keep vents clear and never run it in a bag. ↗">電池模式須經系統允許。請保持通風，勿放進包內運作。↗</a>
+</div>
+</section>
+<div class="content">
+<section id="features">
+<h2 data-en="Choose when your Mac can rest">什麼時候休息，由你決定</h2>
+<div class="columns">
+<article><div aria-hidden="true" class="illustration watch"><div class="clockface"><i></i><b>15</b></div></div><h3 data-en="Set a timer">設定倒數</h3><p data-en="Pick 15 minutes to 4 hours in the main window, or choose an end time from the menu bar.">在主視窗選擇 15 分鐘到 4 小時，或從選單列指定結束時間。時間到了，Mac 就恢復原本的休眠設定。</p></article>
+<article><div aria-hidden="true" class="illustration wifi"><div><i></i><i></i><i></i><b></b></div></div><h3 data-en="Follow your routine">自動啟動</h3><p data-en="Start a session when you join a specific Wi-Fi network or open an app. It ends when the conditions change.">連上指定 Wi-Fi 或打開特定 App 時，自動保持清醒。條件不再符合，防休眠就會結束。</p></article>
+<article><div aria-hidden="true" class="illustration screen"><div><i>✦</i><i>✦</i><b></b></div></div><h3 data-en="Let the screen sleep">讓螢幕先休息</h3><p data-en="Let the display go dark while your Mac works. Choose a battery level at which to end the session.">讓螢幕關閉，背景工作照常進行。也可以設定電量下限，在電池快耗盡前結束防休眠。</p></article>
+</div>
+</section>
+<section id="uses">
+<h2 data-en="When to use StayUp">什麼時候用 StayUp？</h2>
+<div class="cases">
+<div class="choices">
+<button aria-pressed="true"><b data-en="A long download">下載大型影片</b><span data-en="Choose the file in progress. Sleep is allowed again when the download finishes.">指定下載中的檔案。等最後一個位元組傳完，Mac 就能照常休眠。</span></button>
+<button aria-pressed="false"><b data-en="A presentation">上台簡報</b><span data-en="Keep the display on for an hour, even when you pause on one slide for questions.">設定一小時內不讓螢幕休眠，停在同一張投影片回答問題，畫面也不會暗下來。</span></button>
+<button aria-pressed="false"><b data-en="A travel video">剪輯旅行影片</b><span data-en="Keep your editing app awake while your agent trims clips, adds captions and exports the video.">讓 Agent 挑片段、加字幕、輸出影片。指定剪輯 App 執行期間保持清醒，關閉 App 就結束防休眠。</span></button>
+<button aria-pressed="false"><b data-en="Low battery">低電量自動停止</b><span data-en="Choose a cutoff, such as 20%. End the session when the battery falls below it.">自訂電量下限，例如 20%。低於門檻時，自動結束防休眠，保留剩餘電量。</span></button>
+</div>
+<div class="desktop" aria-hidden="true">
+  <div class="menubar"><i>StayUp</i><span class="status"><img src="assets/eye.png" alt="" width="24" height="24"><span data-en="Awake">保持清醒</span></span><time>09:41</time></div>
+  <div class="mock transfer">
+    <div class="bar"><i></i><b data-en="Downloads">下載項目</b></div>
+    <div class="file"><div class="thumb">▶</div><div><b>Blue Hour.mov</b><br><small>4K MOV　·　8.4 GB</small></div></div>
+    <div class="meter"><i></i></div><div class="line"><span data-en="Downloading">下載中</span><output></output></div>
+  </div>
+  <div class="mock deck" hidden>
+    <div class="bar"><i></i><b>Alpine Studio　/　2026</b></div>
+    <div class="slides">
+      <div><small>01　/　03</small><b>Blue Hour</b></div>
+      <div><small>02　/　03</small><b>Altitude</b><svg viewBox="0 0 240 60"><path d="M0 57 50 37 85 43 150 16 178 29 240 3"/></svg></div>
+      <div><small>03　/　03</small><b>After Dark</b></div>
+    </div>
+  </div>
+  <div class="mock video" hidden><div class="job"></div></div>
+  <div class="mock battery" hidden>
+    <div class="bar"><i></i><b data-en="Battery">電池</b></div>
+    <div class="cell"><div class="meter"><i></i></div><output></output></div>
+    <div class="cutoff" data-en="End session below 20%">低於 20% 時結束防休眠</div>
+  </div>
+  <div class="notice"></div>
+</div>
+</div>
+</section>
+<section id="faq">
+<h2 data-en="Frequently asked questions">常見問題</h2>
+<div>
+<details id="install"><summary data-en="Which Macs can run this build?">這個版本支援哪些 Mac？</summary><p data-en="This ZIP contains a local build for Apple silicon running macOS 14 or later. It uses an ad hoc signature and has not been notarized by Apple. macOS may block it from opening.">這份 ZIP 適用於搭載 Apple 晶片、執行 macOS 14 以上的 Mac。這是本機測試版，只使用臨時簽章，尚未經 Apple 公證，macOS 可能會阻擋開啟。</p></details>
+<details><summary data-en="How do I stop a session early?">可以提早結束防休眠嗎？</summary><p data-en="Click the main switch again or right-click the StayUp menu bar icon during an active session.">可以。再按一次主視窗的開關，或在防休眠期間用滑鼠右鍵點選選單列的 StayUp 圖示。</p></details>
+<details id="requirements"><summary data-en="Can I work with the lid closed on battery?">沒接電源，也能闔蓋執行嗎？</summary><p data-en="StayUp can request this on battery, but macOS may decline. Enable closed-display mode, start a session and check its status before closing the lid. Test your setup first. Battery-only operation has not been verified with the lid physically closed.">StayUp 可在電池供電時向系統提出要求，但 macOS 可能拒絕。請先開啟闔蓋防休眠、啟動工作階段並確認狀態。僅靠電池的情況尚未實際闔蓋驗證，重要任務前請先測試。</p><p data-en="Keep the Mac ventilated. End the session before putting it in a bag. AI tasks still need sufficient power and any required network connection.">請保持通風，裝進包包前先結束防休眠。AI 任務仍需足夠電力，依賴雲端的任務也需要網路。</p></details>
+<details><summary data-en="Does the switch on this page control my Mac?">網頁上的開關會改變我的 Mac 設定嗎？</summary><p data-en="No. The interactive demo animates a switch over real StayUp screenshots. Open the Mac app to start a session.">不會。網頁在 StayUp 實際截圖上模擬開關與倒數。請開啟 Mac 上的 StayUp 來啟動防休眠。</p></details>
+</div>
+</section>
+<footer><a class="brand" href="#top"><img src="assets/eye.png" width="38" height="38" alt="">StayUp</a><a href="#top" data-en="Back to top ↑">回到頂端 ↑</a></footer>
+</div>
+</main>
+</body></html>
